@@ -33,11 +33,24 @@ def back_substitution(A, b):
     
     return x
 
-def solve_qr(A, b):
+def solve_least_squares(A, b):
+    """
+    Решение системы Ax = b методом наименьших квадратов (МНК) 
+    с использованием QR-разложения.
+    
+    Args:
+        A: матрица размером m x n (m >= n)
+        b: вектор размером m
+    
+    Returns:
+        Q: ортогональная матрица (m x n)
+        R: верхняя треугольная матрица (n x n)
+        x: вектор решения (n,)
+    """
     Q, R = modified_gram_schmidt(A)
     qt_b = np.dot(Q.T, b)
-    
     x = back_substitution(R, qt_b)
+    
     return Q, R, x
 
 if __name__ == "__main__":
@@ -51,7 +64,7 @@ if __name__ == "__main__":
                          [1.0, 1.0, 1.0, 0.0, 2.0]])
     b_square = np.array([5.0, 6.0, 7.0, 8.0, 9.0])
     
-    Q, R, x_qr = solve_qr(A_square, b_square)
+    Q, R, x_qr = solve_least_squares(A_square, b_square)
     x_numpy = np.linalg.solve(A_square, b_square)
     
     error_square = np.linalg.norm(x_qr - x_numpy)
@@ -76,7 +89,7 @@ if __name__ == "__main__":
                        [0.0, 1.0, 2.0, 1.0]])
     b_rect = np.array([1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0])
     
-    Q, R, x_qr = solve_qr(A_rect, b_rect)
+    Q, R, x_qr = solve_least_squares(A_rect, b_rect)
     x_numpy, residuals, rank, s = np.linalg.lstsq(A_rect, b_rect, rcond=None)
     
     error_rect = np.linalg.norm(x_qr - x_numpy)
