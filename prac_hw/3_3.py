@@ -96,4 +96,9 @@ def run_experiment(n=150, max_iter=20_000, tol=1e-10):
 
 
 if __name__ == "__main__":
-	run_experiment(n=150, max_iter=10_000, tol=1e-10)
+	A = np.array([[10, 1, 1], [2, 10, 1], [2, 2, 10]], dtype=float)
+	b = np.array([12, 13, 14], dtype=float)
+	x_approx, residuals = gauss_seidel(A, b, max_iter=1000, tol=1e-4)
+	print("Приближенное решение:", x_approx)
+	print("Остатки по итерациям:", residuals[: len(residuals) - 1])
+	# run_experiment(n=150, max_iter=10_000, tol=1e-10)
